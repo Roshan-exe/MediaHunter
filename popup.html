@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaCatch</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="MediaCatch" class="logo" />
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>MediaCatch</span>
+            <span class="count-badge" id="totalCount">0</span>
+          </div>
+          <div class="site-host" id="siteHost">Scanning page...</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="toggle" title="Show Download button on videos on this page">
+          <input type="checkbox" id="overlayToggle" checked />
+          <span class="toggle-track"></span>
+          <span class="toggle-label">Page btns</span>
+        </label>
+        <button type="button" id="rescanBtn" class="icon-btn" title="Rescan page for media">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter media">
+        <button type="button" class="filter-btn active" data-filter="all">All <span id="countAll">0</span></button>
+        <button type="button" class="filter-btn" data-filter="video">Videos <span id="countVideo">0</span></button>
+        <button type="button" class="filter-btn" data-filter="image">Images <span id="countImage">0</span></button>
+        <button type="button" class="filter-btn" data-filter="audio">Audio <span id="countAudio">0</span></button>
+      </div>
+      <button type="button" id="downloadAllBtn" class="btn-secondary" disabled>Download All</button>
+    </div>
+
+    <main class="table-wrap" id="tableWrap">
+      <table class="media-table" id="mediaTable">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-preview">Preview</th>
+            <th class="col-info">Media</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="mediaBody"></tbody>
+      </table>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m10 9 5 3-5 3z" />
+          </svg>
+        </div>
+        <div class="empty-title">No media found yet</div>
+        <div class="empty-sub">Play a video on the page so it loads, then click Rescan.</div>
+        <button type="button" id="emptyRescanBtn" class="btn-primary">Rescan Page</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="statusText">Ready</span>
+      <button type="button" id="clearBtn" class="link-btn">Clear list</button>
+    </footer>
+  </div>
+
+  <!-- Preview modal -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="previewTitle">Preview</div>
+        <button type="button" id="closeModalBtn" class="icon-btn" title="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-media" id="previewContainer"></div>
+      <div class="modal-meta" id="previewMeta"></div>
+      <div class="modal-url" id="previewUrl"></div>
+      <div class="modal-actions">
+        <button type="button" id="copyUrlBtn" class="btn-secondary">Copy URL</button>
+        <button type="button" id="modalDownloadBtn" class="btn-primary">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
