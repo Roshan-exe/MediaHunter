@@ -249,53 +249,44 @@
       .mc-bar {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
       }
       .mc-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 12px 20px;
-        border: 1.5px solid rgba(255, 255, 255, 0.15);
-        border-radius: 9px;
-        background: #3B82F6;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.75);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         color: #FFFFFF;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: 13px;
-        font-weight: 700;
-        line-height: 1;
-        white-space: nowrap;
-        user-select: none;
         cursor: pointer;
+        user-select: none;
         will-change: transform;
-        transition: transform 100ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, box-shadow 140ms ease;
+        transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, box-shadow 140ms ease;
       }
       .mc-btn-all {
         display: none;
-        background: #2ECC71;
       }
       .mc-btn:hover {
-        background: #2563EB;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
-      }
-      .mc-btn-all:hover {
-        background: #27AE60;
+        background: rgba(0, 0, 0, 1);
+        transform: scale(1.1);
       }
       .mc-btn:active {
-        transform: scale(0.96);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+        transform: scale(0.95);
       }
       .mc-btn.done {
-        background: #16A34A;
+        background: rgba(22, 163, 74, 0.95);
       }
       .mc-btn.error {
-        background: #DC2626;
+        background: rgba(220, 38, 38, 0.95);
       }
       svg {
-        width: 15px;
-        height: 15px;
+        width: 14px;
+        height: 14px;
         flex-shrink: 0;
         color: #FFFFFF;
       }
@@ -309,21 +300,25 @@
     btn.className = 'mc-btn';
     btn.title = kind === 'image' ? 'Download this image' : 'Download this video';
     btn.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <g class="mc-arrow">
-          <path d="M12 4v11"></path>
-          <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
-        </g>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v11"></path>
+        <path d="m7.5 10.5 4.5 4.5 4.5-4.5"></path>
         <path d="M5 19.5h14"></path>
       </svg>
-      <span>Download</span>
     `;
 
     const allBtn = document.createElement('button');
     allBtn.type = 'button';
     allBtn.className = 'mc-btn mc-btn-all';
     allBtn.title = 'Download all images/videos in this post';
-    allBtn.innerHTML = `<span>Download All</span>`;
+    allBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v9"></path>
+        <path d="m8 8 4 4 4-4"></path>
+        <path d="M4 16h16"></path>
+        <path d="M6 20h12"></path>
+      </svg>
+    `;
 
     const findExactPostUrl = (node) => {
       const card = node.closest('article, [role="dialog"], main, section') || document;
@@ -337,20 +332,20 @@
     };
 
     const flash = (button, ok, okText, errText) => {
-      const span = button.querySelector('span');
-      const orig = button.classList.contains('mc-btn-all') ? 'Download All' : 'Download';
+      const origTitle = button.dataset.origTitle || button.title;
+      button.dataset.origTitle = origTitle;
       button.classList.add(ok ? 'done' : 'error');
-      span.textContent = ok ? okText : errText;
+      button.title = ok ? okText : errText;
       setTimeout(() => {
         button.classList.remove('done', 'error');
-        span.textContent = orig;
-      }, 2200);
+        button.title = origTitle;
+      }, 2000);
     };
 
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      btn.querySelector('span').textContent = 'Saving...';
+      btn.title = 'Saving...';
 
       if (kind === 'image') {
         const imgUrl = getBestImageUrl(el);
@@ -389,7 +384,7 @@
     allBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      allBtn.querySelector('span').textContent = 'Saving...';
+      allBtn.title = 'Saving all...';
 
       const card = el.closest('article, [role="dialog"]') || el.closest('section, main') || document;
       const items = [];
@@ -531,8 +526,8 @@
         continue;
       }
 
-      const top = Math.max(8, rect.top + 10);
-      const right = Math.max(8, window.innerWidth - rect.right + 10);
+      const top = Math.max(6, rect.top + 6);
+      const right = Math.max(6, window.innerWidth - rect.right + 6);
 
       // Avoid stacking multiple buttons on the same video/reel slot
       const overlaps = placedPositions.some(
