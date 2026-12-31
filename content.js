@@ -249,62 +249,55 @@
       .mc-bar {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 8px;
       }
       .mc-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 4px;
-        height: 24px;
-        padding: 0 8px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 6px;
-        background: rgba(18, 18, 22, 0.72);
-        -webkit-backdrop-filter: blur(10px) saturate(160%);
-        backdrop-filter: blur(10px) saturate(160%);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 4px rgba(0, 0, 0, 0.35);
-        color: rgba(255, 255, 255, 0.92);
+        gap: 8px;
+        padding: 12px 20px;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        border-radius: 9px;
+        background: #3B82F6;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        color: #FFFFFF;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: -0.01em;
+        font-size: 13px;
+        font-weight: 700;
         line-height: 1;
         white-space: nowrap;
         user-select: none;
         cursor: pointer;
         will-change: transform;
-        transition: transform 100ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, border-color 140ms ease, box-shadow 100ms ease;
+        transition: transform 100ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms ease, box-shadow 140ms ease;
       }
       .mc-btn-all {
         display: none;
+        background: #2ECC71;
       }
       .mc-btn:hover {
-        background: rgba(28, 28, 34, 0.85);
-        border-color: rgba(255, 255, 255, 0.28);
+        background: #2563EB;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
       }
-      .mc-btn:hover .mc-arrow {
-        transform: translateY(1px);
+      .mc-btn-all:hover {
+        background: #27AE60;
       }
       .mc-btn:active {
-        transform: scale(0.93) translateY(0.5px);
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+        transform: scale(0.96);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
       }
       .mc-btn.done {
-        background: rgba(22, 101, 52, 0.82);
-        border-color: rgba(74, 222, 128, 0.35);
+        background: #16A34A;
       }
       .mc-btn.error {
-        background: rgba(127, 29, 29, 0.82);
-        border-color: rgba(248, 113, 113, 0.35);
+        background: #DC2626;
       }
       svg {
-        width: 12px;
-        height: 12px;
+        width: 15px;
+        height: 15px;
         flex-shrink: 0;
-      }
-      .mc-arrow {
-        transition: transform 120ms cubic-bezier(0.2, 0, 0, 1);
+        color: #FFFFFF;
       }
     `;
 

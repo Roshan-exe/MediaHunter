@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MediaCatch - Video & Media Downloader",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Detect and download videos and media from the current website with on-page download buttons and a numbered popup menu.",
   "permissions": [
     "activeTab",
