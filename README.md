@@ -37,6 +37,15 @@ For sites that split video and audio into separate DASH streams:
 └── helper/             # Optional local yt-dlp + ffmpeg helper (excluded from store ZIP)
 ```
 
+## Disclaimer & Responsible Use
+
+MediaHunter is provided for **educational and personal use only** (for example, saving content you own, have permission to download, or that is openly licensed).
+
+- **Respect copyright & creators:** Only download media that you have the legal right or explicit permission to save. Do not redistribute, re-upload, or monetize copyrighted content without authorization.
+- **Terms of Service:** You are responsible for complying with the Terms of Service of every website you use with this extension (including platforms like Instagram, YouTube, TikTok, X, and Facebook).
+- **No DRM bypass:** MediaHunter does **not** bypass DRM, paywalls, private account restrictions, or other technical access controls.
+- **No warranty / liability:** This software is provided "as is" without warranty of any kind. The authors and contributors are not responsible for any misuse or violations of applicable laws or platform policies.
+
 ## License
 
 MIT
